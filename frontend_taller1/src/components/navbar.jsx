@@ -7,31 +7,27 @@ export default function BarraNavegacion() {
 
     const opcionesMenu = [
         {
-            label: 'Registrar Lectura',
-            icon: 'pi pi-plus',
-            command: () => navegar('/registrar-lectura'),
+            label: '🐾 Inicio',
+            command: () => navegar('/Home'),
             template: (item, options) => (
                 <a
-                    className={`p-menuitem-link ${ubicacion.pathname === '/registrar-lectura' ? 'active-navbar-item' : ''}`}
+                    className={`p-menuitem-link ${ubicacion.pathname === '/Home' ? 'active-navbar-item' : ''}`}
                     onClick={options.onClick}
                     style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                 >
-                    <span className={item.icon} />
                     <span className="ms-2">{item.label}</span>
                 </a>
             )
         },
         {
-            label: 'Mediciones Existentes',
-            icon: 'pi pi-bolt',
-            command: () => navegar('/mediciones-existentes'),
+            label: '🦴 Datos de perros',
+            command: () => navegar('/Implementacion'),
             template: (item, options) => (
                 <a
-                    className={`p-menuitem-link ${ubicacion.pathname === '/mediciones-existentes' ? 'active-navbar-item' : ''}`}
+                    className={`p-menuitem-link ${ubicacion.pathname === '/Implementacion' ? 'active-navbar-item' : ''}`}
                     onClick={options.onClick}
                     style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                 >
-                    <span className={item.icon} />
                     <span className="ms-2">{item.label}</span>
                 </a>
             )
@@ -40,7 +36,7 @@ export default function BarraNavegacion() {
 
     const inicio = (
         <span className="navbar-marca fw-bold fs-4 ms-2" style={{ color: '#2c3e50' }}>
-            Sanquinta
+            DogInfo
         </span>
     );
 
