@@ -1,35 +1,33 @@
-import React from "react";
 import { useData } from "../services/DataProvider.jsx";
 import { Button } from "primereact/button";
-import { DataTable } from "primereact/datatable";
-import { Column } from "primereact/column";
-import { ProgressSpinner } from "primereact/progressspinner";
+import DataViewDog from "./DataViewDog.jsx";
 
 export default function Implementacion() {
   const { data, loading, error, fetchData } = useData();
 
-  const imageBodyTemplate = (rowData) => {
-    return <img src={rowData} alt="dog" style={{ width: "100px" }} />;
-  };
-
   return (
-    <div style={{ padding: "2rem" }}>
-      <h2>Implementación del Proyecto</h2>
+    <div className="container py-5">
+      
+      <div className="d-flex justify-content-between align-items-end mb-5">
+          <div>
+            <h1 className="fw-bold display-6 mb-2" style={{ color: '#2c3e50' }}>
+                Galería de <span style={{ color: '#6366f1' }}>Perros</span>
+            </h1>
+            <p className="text-muted m-0">Explora nuestra colección de imágenes actualizada en tiempo real.</p>
+          </div>
+          
+          <Button 
+            label="Recargar" 
+            icon="pi pi-refresh" 
+            onClick={fetchData} 
+            className="rounded"
+            outlined 
+            severity="secondary"
+            size="small"
+          />
+      </div>
 
-      <Button label="Recargar datos" icon="pi pi-refresh" onClick={fetchData} />
-
-      {loading && (
-        <div style={{ textAlign: "center", margin: "2rem 0" }}>
-          <ProgressSpinner />
-        </div>
-      )}
-      {error && <p style={{ color: "red" }}>{error}</p>}
-
-      {!loading && !error && (
-        <DataTable value={data} responsiveLayout="scroll">
-          <Column header="Imagen" body={imageBodyTemplate} />
-        </DataTable>
-      )}
+      <DataViewDog data={data} loading={loading} error={error} />
     </div>
   );
 }

@@ -5,45 +5,66 @@ export default function BarraNavegacion() {
     const navegar = useNavigate();
     const ubicacion = useLocation();
 
+    const itemRenderer = (item, options) => (
+        <a 
+            className={`d-flex align-items-center p-menuitem-link ${ubicacion.pathname === item.path ? 'active-navbar-item' : ''}`}
+            onClick={(e) => {
+                options.onClick(e);
+                item.command();
+            }}
+            style={{ 
+                cursor: 'pointer', 
+                padding: '0.8rem 1.5rem', 
+                borderRadius: '12px',
+                gap: '10px',
+                textDecoration: 'none'
+            }}
+        >
+            <span className={`${item.icon} fs-5 text-primary`}></span>
+            <span className="fw-medium text-dark">{item.label}</span>
+        </a>
+    );
+
     const opcionesMenu = [
         {
-            label: '🐾 Inicio',
+            label: 'Inicio',
+            icon: 'pi pi-th-large',
+            path: '/Home',
+            className: 'ms-4',
             command: () => navegar('/Home'),
-            template: (item, options) => (
-                <a
-                    className={`p-menuitem-link ${ubicacion.pathname === '/Home' ? 'active-navbar-item' : ''}`}
-                    onClick={options.onClick}
-                    style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                >
-                    <span className="ms-2">{item.label}</span>
-                </a>
-            )
+            template: itemRenderer
         },
         {
-            label: '🦴 Datos de perros',
+            label: 'Galería',
+            icon: 'pi pi-camera',
+            path: '/Implementacion',
+            className: 'ms-4',
             command: () => navegar('/Implementacion'),
-            template: (item, options) => (
-                <a
-                    className={`p-menuitem-link ${ubicacion.pathname === '/Implementacion' ? 'active-navbar-item' : ''}`}
-                    onClick={options.onClick}
-                    style={{ cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                >
-                    <span className="ms-2">{item.label}</span>
-                </a>
-            )
+            template: itemRenderer
         }
     ];
 
     const inicio = (
-        <span className="navbar-marca fw-bold fs-4 ms-2" style={{ color: '#2c3e50' }}>
-            DogInfo
-        </span>
+        <div 
+            className="d-flex align-items-center me-5 h-100" 
+            style={{ cursor: 'pointer' }}
+            onClick={() => navegar('/Home')}
+        >
+            <span className="fw-bold fs-3" style={{ color: '#6366f1', fontFamily: 'var(--font-family)', lineHeight: '1' }}>
+                DogInfo 🐾
+            </span>
+        </div>
     );
 
     return (
-        <div className="card p-0">
-            <div className="d-flex align-items-center" style={{ minHeight: '56px' }}>
-                <Menubar model={opcionesMenu} start={inicio} className="w-100 barra-menubar" />
+        <div className="shadow-sm sticky-top bg-white" style={{ zIndex: 1000 }}>
+            <div className="container-fluid px-4 px-md-5">
+                <Menubar 
+                    model={opcionesMenu} 
+                    start={inicio} 
+                    className="border-0 bg-transparent py-0" 
+                    style={{ minHeight: '80px', display: 'flex', alignItems: 'center' }}
+                />
             </div>
         </div>
     );

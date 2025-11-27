@@ -9,11 +9,11 @@ export default function App() {
     <>
       <BarraNavegacion />
       <DataProvider>
-      <Routes>
-        <Route path="/" element={<Navigate to="/Home" replace />} />
-        <Route path="/Home" element={<Home />} />
-        <Route path="/Implementacion" element={<Implementacion />} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Navigate to="/Home" replace />} />
+          <Route path="/Home" element={<Home />} />
+          <Route path="/Implementacion" element={<Implementacion />} />
+        </Routes>
       </DataProvider>
     </>
   );
