@@ -51,7 +51,7 @@ export default function BarraNavegacion() {
             onClick={() => navegar('/Home')}
         >
             <span className="fw-bold fs-3" style={{ color: '#6366f1', fontFamily: 'var(--font-family)', lineHeight: '1' }}>
-                DogInfo 🐾
+                DogView 🐾
             </span>
         </div>
     );

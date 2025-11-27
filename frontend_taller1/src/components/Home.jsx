@@ -16,7 +16,7 @@ export default function Home() {
                     <div className="col-md-7 p-4">
                         <Tag value="Taller 2 - React" severity="info" className="mb-3" rounded></Tag>
                         <h1 className="display-4 fw-bold text-secondary mb-3">
-                            Bienvenido a <span style={{ color: '#6366f1' }}>DogInfo</span> 🐾
+                            Bienvenido a <span style={{ color: '#6366f1' }}>DogView</span> 🐾
                         </h1>
                         <p className="lead text-muted mb-4" style={{ lineHeight: '1.8' }}>
                             Esta aplicación consulta la Dog CEO API en tiempo real, procesando datos externos
@@ -25,7 +25,7 @@ export default function Home() {
                         
                         <div className="d-flex gap-3">
                             <Button 
-                                label="Ver Fotos de perros" 
+                                label="Ver galería de perros" 
                                 icon="pi pi-search" 
                                 size="large" 
                                 className='rounded'
