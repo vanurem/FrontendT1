@@ -1,17 +1,20 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import BarraNavegacion from './components/navbar';
-import RegistrarLectura from './components/RegistrarLectura';
-import MedicionesExistentes from './components/MedicionesExistentes';
+import Home from './components/Home';
+import Implementacion from './components/Implementacion';
+import { DataProvider } from './services/DataProvider';
 
 export default function App() {
   return (
     <>
       <BarraNavegacion />
-      <Routes>
-        <Route path="/" element={<Navigate to="/registrar-lectura" replace />} />
-        <Route path="/registrar-lectura" element={<RegistrarLectura />} />
-        <Route path="/mediciones-existentes" element={<MedicionesExistentes />} />
-      </Routes>
+      <DataProvider>
+        <Routes>
+          <Route path="/" element={<Navigate to="/Home" replace />} />
+          <Route path="/Home" element={<Home />} />
+          <Route path="/Implementacion" element={<Implementacion />} />
+        </Routes>
+      </DataProvider>
     </>
   );
 }
